@@ -132,6 +132,11 @@ The difference between silk that looks real and silk that looks fake is the qual
 
 <h3 id="large-installations">Large Installations and Ceiling Designs</h3>
 
+<figure>
+<img src="/blog-images/silk-vs-fresh-wedding-flowers/suspended-floral-chandelier-installation.webp" srcset="/blog-images/silk-vs-fresh-wedding-flowers/suspended-floral-chandelier-installation-600w.webp 600w, /blog-images/silk-vs-fresh-wedding-flowers/suspended-floral-chandelier-installation.webp 750w" sizes="(min-width: 800px) 750px, calc(100vw - 48px)" alt="Suspended floral chandelier of hanging greenery, roses, dahlias and trailing amaranthus above a table set with candles and gold-rimmed plates" width="750" height="1006" loading="lazy" decoding="async">
+<figcaption>A suspended floral piece over a table. Overhead designs like this are where high-end silk works best. Photo: ProFlowers.com, <a href="https://www.flickr.com/photos/proflowers/44310705891/" target="_blank" rel="noopener">Flickr</a>, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a> (converted to WebP). Not an Elegantize design; the photo does not say whether these flowers are fresh or silk.</figcaption>
+</figure>
+
 Suspended florals, ceiling installations and large floral walls are where silk is most useful. Fresh flowers in these designs need water sources hidden in the structure, they wilt quickly in the warm air near a ballroom ceiling, and they must be installed on the day, often under tight load-in times. Silk installations can be built and tested in advance, installed faster and look the same all night.
 
 Explore our [ceiling design service](/services/ceiling-design) and our ideas for [luxury hanging floral installations](/blog/luxury-hanging-floral-installations-for-wedding-receptions). Suspended florals are also one of the [top 2027 wedding decor trends](/blog/wedding-decor-trends-2027#suspended-florals).
@@ -240,7 +245,7 @@ There is no single right answer to fresh vs. silk. The right choice depends on y
 
 Or browse our [portfolio of real NY & NJ weddings](/portfolio) first.
 
-<p><small><strong>Photo credits:</strong> "Bride holding a bouquet of pink roses with greenery…" and "Elegant banquet setup for wedding reception…" by Shixart1985 on <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a>, and "Silk Flowers" by avrene on Flickr, all under <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a>. Images were cropped or resized and converted to WebP. Photos illustrate the topic and are not Elegantize events.</small></p>
+<p><small><strong>Photo credits:</strong> "Bride holding a bouquet of pink roses with greenery…" and "Elegant banquet setup for wedding reception…" by Shixart1985 on <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a>, and "Silk Flowers" by avrene and "Flower Chandelier" by ProFlowers.com on Flickr, all under <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a>. Images were cropped or resized and converted to WebP. Photos illustrate the topic and are not Elegantize events.</small></p>
 
 </footer>
 
