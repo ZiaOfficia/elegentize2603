@@ -21,6 +21,12 @@ export interface BlogSummary {
   tags: string; // comma-separated
   image: string;
   imageAlt: string;
+  /** Optional featured-image extras (only some posts set them). */
+  imageWidth?: number;
+  imageHeight?: number;
+  imageSrcset?: string;
+  imageCaption?: string; // HTML allowed (credits link)
+  ogImage?: string; // social sharing image, defaults to `image`
   metaTitle: string;
   metaDescription: string;
 }

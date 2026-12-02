@@ -130,3 +130,21 @@
     display: inline !important;
 }
 
+
+/* FAQ accordions in blog posts (<details><summary><h3>…</h3></summary>) */
+.prose details {
+  border-bottom: 1px solid #e5e7eb;
+  padding: 0.25rem 0;
+}
+.prose details > summary {
+  cursor: pointer;
+  list-style-position: outside;
+}
+.prose details > summary > h3 {
+  display: inline;
+  margin: 0;
+  font-size: 1.15em;
+}
+.prose details[open] > summary {
+  margin-bottom: 0.5rem;
+}

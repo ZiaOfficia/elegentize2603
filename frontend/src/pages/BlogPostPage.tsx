@@ -98,7 +98,7 @@ export const BlogPostPage = () => {
         title={post.metaTitle || post.title}
         description={post.metaDescription || post.excerpt}
         keywords={post.metaKeywords || undefined}
-        image={post.image}
+        image={post.ogImage || post.image}
         url={canonicalPath}
         type="article"
         article={{
@@ -107,21 +107,31 @@ export const BlogPostPage = () => {
           author: post.author,
         }}
       />
-      <div className="max-w-4xl mx-auto px-6 mb-12 text-center">
+      <article>
+      <header className="max-w-4xl mx-auto px-6 mb-12 text-center">
         {/* Breadcrumb */}
-        <div className="flex flex-wrap items-center justify-center gap-2 text-sm text-gray-500 mb-6 font-medium">
-          <Link to="/" className="hover:text-primary transition-colors">
-            Home
-          </Link>
-          <span className="text-gray-300">/</span>
-          <Link to="/blog" className="hover:text-primary transition-colors">
-            Journal
-          </Link>
-          <span className="text-gray-300">/</span>
-          <span className="text-gray-900 truncate max-w-[200px]">
-            {post.title}
-          </span>
-        </div>
+        <nav aria-label="Breadcrumb">
+          <ol className="flex flex-wrap items-center justify-center gap-2 text-sm text-gray-500 mb-6 font-medium">
+            <li>
+              <Link to="/" className="hover:text-primary transition-colors">
+                Home
+              </Link>
+            </li>
+            <li aria-hidden="true" className="text-gray-300">/</li>
+            <li>
+              <Link to="/blog" className="hover:text-primary transition-colors">
+                Journal
+              </Link>
+            </li>
+            <li aria-hidden="true" className="text-gray-300">/</li>
+            <li
+              aria-current="page"
+              className="text-gray-900 truncate max-w-[200px]"
+            >
+              {post.title}
+            </li>
+          </ol>
+        </nav>
 
         {/* Category */}
         <span className="inline-block px-4 py-1.5 bg-gray-100 text-gray-900 text-[10px] uppercase tracking-widest font-bold mb-6 rounded-full">
@@ -152,25 +162,35 @@ export const BlogPostPage = () => {
             </span>
           </span>
         </div>
-      </div>
+      </header>
 
       {/* Featured Image */}
-      <div className="max-w-7xl mx-auto px-4 md:px-6 mb-16">
+      <figure className="max-w-7xl mx-auto px-4 md:px-6 mb-16">
         <div className="w-full overflow-hidden rounded-2xl shadow-sm">
           <img
             loading="eager"
             fetchPriority="high"
             decoding="async"
             src={post.image}
+            srcSet={post.imageSrcset || undefined}
+            sizes={post.imageSrcset ? "(min-width: 1280px) 1232px, 100vw" : undefined}
+            width={post.imageWidth}
+            height={post.imageHeight}
             alt={post.imageAlt}
             className="w-full h-auto"
           />
         </div>
-      </div>
+        {post.imageCaption && (
+          <figcaption
+            className="mt-3 text-center text-xs text-gray-500 [&_a]:text-primary [&_a]:underline"
+            dangerouslySetInnerHTML={{ __html: post.imageCaption }}
+          />
+        )}
+      </figure>
 
       <div className="max-w-4xl mx-auto px-6 pb-24">
         {/* Main Content */}
-        <article
+        <div
           className="w-full"
           data-content-ready={post.content ? "true" : undefined}
         >
@@ -277,8 +297,9 @@ export const BlogPostPage = () => {
               <ArrowLeft size={16} className="mr-2" /> Back to Journal
             </Link>
           </div>
-        </article>
+        </div>
       </div>
+      </article>
 
       <RelatedPosts slug={post.slug} />
       <HorizontalEnquiryForm />

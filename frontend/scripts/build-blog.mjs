@@ -183,6 +183,20 @@ function readPosts() {
     const image = str(fm.image);
     if (!image) warn(file, "no featured image");
     checkLocalImage(file, image, "image");
+    // Optional featured-image extras.
+    const ogImage = str(fm.ogImage);
+    checkLocalImage(file, ogImage, "ogImage");
+    const imageSrcset = str(fm.imageSrcset);
+    for (const s of imageSrcset.split(",").map((x) => x.trim().split(/\s+/)[0]).filter(Boolean))
+      checkLocalImage(file, s, "imageSrcset");
+    const extras = {
+      ...(Number(fm.imageWidth) > 0 && Number(fm.imageHeight) > 0
+        ? { imageWidth: Number(fm.imageWidth), imageHeight: Number(fm.imageHeight) }
+        : {}),
+      ...(imageSrcset ? { imageSrcset } : {}),
+      ...(str(fm.imageCaption) ? { imageCaption: str(fm.imageCaption) } : {}),
+      ...(ogImage ? { ogImage } : {}),
+    };
     for (const m of html.matchAll(/<img[^>]+src=["']([^"']+)["']/gi)) checkLocalImage(file, m[1], "body image");
     if (/src=["']data:image\//i.test(html))
       fail(file, "has an image pasted inside the text (data:image). Save it as a file in public/blog-images/ and link it instead.");
@@ -198,6 +212,7 @@ function readPosts() {
       tags: toList(fm.tags).join(", "),
       image,
       imageAlt: str(fm.imageAlt) || title,
+      ...extras,
       metaTitle,
       metaDescription,
       metaKeywords: toList(fm.metaKeywords ?? fm.keywords).join(", "),

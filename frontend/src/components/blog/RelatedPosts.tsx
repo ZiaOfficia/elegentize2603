@@ -10,7 +10,10 @@ export const RelatedPosts = ({ slug }: RelatedPostsProps) => {
   if (posts.length === 0) return null;
 
   return (
-    <section className="py-16 bg-white border-t border-gray-100">
+    <aside
+      aria-label="Related articles"
+      className="py-16 bg-white border-t border-gray-100"
+    >
       <div className="max-w-7xl mx-auto px-6">
         <h2 className="text-2xl font-display text-gray-900 mb-8 border-l-4 border-primary pl-4">
           You Might Also Like
@@ -21,6 +24,6 @@ export const RelatedPosts = ({ slug }: RelatedPostsProps) => {
           ))}
         </div>
       </div>
-    </section>
+    </aside>
   );
 };
