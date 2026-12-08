@@ -44,8 +44,21 @@ type Props = {
   url?: string;
   /** Open Graph type. Defaults to "website"; BlogPostPage passes "article". */
   type?: string;
-  /** Supply on posts to emit Article JSON-LD. */
-  article?: { publishedAt: string; modifiedAt?: string; author?: string };
+  /** Supply on posts to emit BlogPosting + BreadcrumbList JSON-LD. */
+  article?: {
+    publishedAt: string;
+    /** The on-page H1, when it differs from the <title>. */
+    headline?: string;
+    modifiedAt?: string;
+    author?: string;
+    section?: string;
+    keywords?: string[];
+    wordCount?: number;
+    imageWidth?: number;
+    imageHeight?: number;
+  };
+  /** Alt text for the social image (og:image:alt, twitter:image:alt). */
+  imageAlt?: string;
   noindex?: boolean;
 };
 
@@ -60,6 +73,7 @@ export const SEO = ({
   url,
   type,
   article,
+  imageAlt,
   noindex,
 }: Props) => {
   const { pathname } = useLocation();
@@ -75,7 +89,11 @@ export const SEO = ({
       {description && <meta name="description" content={description} />}
       {keywords && <meta name="keywords" content={keywords} />}
       <link rel="canonical" href={canonical} />
-      {noindex && <meta name="robots" content="noindex, nofollow" />}
+      {noindex ? (
+        <meta name="robots" content="noindex, nofollow" />
+      ) : (
+        article && <meta name="robots" content="index, follow, max-image-preview:large" />
+      )}
 
       <meta property="og:type" content={ogType} />
       <meta property="og:site_name" content={BRAND} />
@@ -83,32 +101,70 @@ export const SEO = ({
       {description && <meta property="og:description" content={description} />}
       <meta property="og:url" content={canonical} />
       {img && <meta property="og:image" content={img} />}
+      {img && imageAlt && <meta property="og:image:alt" content={imageAlt} />}
+      {article && <meta property="article:published_time" content={article.publishedAt} />}
+      {article && (
+        <meta property="article:modified_time" content={article.modifiedAt ?? article.publishedAt} />
+      )}
 
       <meta name="twitter:card" content={img ? "summary_large_image" : "summary"} />
       <meta name="twitter:title" content={fullTitle} />
       {description && <meta name="twitter:description" content={description} />}
       {img && <meta name="twitter:image" content={img} />}
+      {img && imageAlt && <meta name="twitter:image:alt" content={imageAlt} />}
 
       {article && (
         <script type="application/ld+json">
           {JSON.stringify({
             "@context": "https://schema.org",
-            "@type": "Article",
-            headline: title,
+            "@type": "BlogPosting",
+            "@id": `${canonical}#article`,
+            headline: article.headline ?? title,
             description,
-            image: img ? [img] : undefined,
+            image: img
+              ? {
+                  "@type": "ImageObject",
+                  url: img,
+                  ...(article.imageWidth && article.imageHeight
+                    ? { width: article.imageWidth, height: article.imageHeight }
+                    : {}),
+                  ...(imageAlt ? { caption: imageAlt } : {}),
+                }
+              : undefined,
             datePublished: article.publishedAt,
             dateModified: article.modifiedAt ?? article.publishedAt,
-            author: { "@type": "Person", name: article.author ?? BRAND },
+            // Posts signed "Elegantize" are by the company, not a person.
+            author:
+              !article.author || /elegantize/i.test(article.author)
+                ? { "@type": "Organization", name: BRAND, url: ORIGIN }
+                : { "@type": "Person", name: article.author },
             publisher: {
               "@type": "Organization",
               name: BRAND,
+              url: ORIGIN,
               logo: {
                 "@type": "ImageObject",
                 url: `${ORIGIN}/faviconlogo/elegantize-logo-fav.webp`,
               },
             },
             mainEntityOfPage: { "@type": "WebPage", "@id": canonical },
+            ...(article.section ? { articleSection: article.section } : {}),
+            ...(article.keywords?.length ? { keywords: article.keywords } : {}),
+            ...(article.wordCount ? { wordCount: article.wordCount } : {}),
+            inLanguage: "en-US",
+          })}
+        </script>
+      )}
+      {article && (
+        <script type="application/ld+json">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: "Home", item: `${ORIGIN}/` },
+              { "@type": "ListItem", position: 2, name: "Blog", item: `${ORIGIN}/blog` },
+              { "@type": "ListItem", position: 3, name: article.headline ?? title, item: canonical },
+            ],
           })}
         </script>
       )}

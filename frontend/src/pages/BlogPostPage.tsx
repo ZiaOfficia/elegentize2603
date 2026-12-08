@@ -33,18 +33,17 @@ const cleanContent = (html: string) =>
     .replace(/\s+style\s*=\s*"[^"]*"/gi, "") // inline styles
     .replace(/\s+style\s*=\s*'[^']*'/gi, "");
 
+/** Visible words in a post body (scripts such as FAQ JSON-LD excluded). */
+const countWords = (html: string) =>
+  html
+    .replace(/<(script|style)[\s\S]*?<\/\1>/gi, " ")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&nbsp;|&#160;|\u00A0/gi, " ") // old posts join every word with &nbsp;
+    .split(/\s+/)
+    .filter(Boolean).length;
+
 /** Rough reading time at 220 words per minute. */
-const readingMinutes = (html: string) =>
-  Math.max(
-    1,
-    Math.round(
-      html
-        .replace(/<[^>]+>/g, " ")
-        .replace(/&nbsp;|&#160;|\u00A0/gi, " ") // old posts join every word with &nbsp;
-        .split(/\s+/)
-        .filter(Boolean).length / 220,
-    ),
-  );
+const readingMinutes = (html: string) => Math.max(1, Math.round(countWords(html) / 220));
 
 export const BlogPostPage = () => {
   const { slug = "" } = useParams<{
@@ -99,15 +98,25 @@ export const BlogPostPage = () => {
         description={post.metaDescription || post.excerpt}
         keywords={post.metaKeywords || undefined}
         image={post.ogImage || post.image}
+        imageAlt={post.imageAlt}
         url={canonicalPath}
         type="article"
         article={{
           publishedAt: post.createdAt,
           modifiedAt: post.updatedAt,
           author: post.author,
+          headline: post.title,
+          section: post.category || undefined,
+          keywords: post.tags
+            ? post.tags.split(",").map((t) => t.trim()).filter(Boolean)
+            : undefined,
+          wordCount: post.content ? countWords(post.content) : undefined,
+          ...(post.ogImage
+            ? { imageWidth: 1200, imageHeight: 630 }
+            : { imageWidth: post.imageWidth, imageHeight: post.imageHeight }),
         }}
       />
-      <article>
+      <article className={post.theme ? `post-theme-${post.theme}` : undefined}>
       <header className="max-w-4xl mx-auto px-6 mb-12 text-center">
         {/* Breadcrumb */}
         <nav aria-label="Breadcrumb">
@@ -246,6 +255,8 @@ export const BlogPostPage = () => {
                 <span className="text-sm font-bold text-gray-900">Share:</span>
                 <div className="flex gap-3">
                   <button
+                    type="button"
+                    aria-label="Share on Facebook"
                     onClick={() =>
                       window.open(
                         `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(
@@ -259,6 +270,8 @@ export const BlogPostPage = () => {
                     <Facebook size={16} />
                   </button>
                   <button
+                    type="button"
+                    aria-label="Share on X (Twitter)"
                     onClick={() =>
                       window.open(
                         `https://twitter.com/intent/tweet?url=${encodeURIComponent(
@@ -272,6 +285,8 @@ export const BlogPostPage = () => {
                     <Twitter size={16} />
                   </button>
                   <button
+                    type="button"
+                    aria-label="Share on LinkedIn"
                     onClick={() =>
                       window.open(
                         `https://www.linkedin.com/shareArticle?mini=true&url=${encodeURIComponent(

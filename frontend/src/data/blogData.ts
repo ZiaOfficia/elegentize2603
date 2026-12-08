@@ -27,6 +27,7 @@ export interface BlogSummary {
   imageSrcset?: string;
   imageCaption?: string; // HTML allowed (credits link)
   ogImage?: string; // social sharing image, defaults to `image`
+  theme?: string; // optional per-post style, class "post-theme-<theme>"
   metaTitle: string;
   metaDescription: string;
 }

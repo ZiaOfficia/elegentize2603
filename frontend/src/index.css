@@ -148,3 +148,152 @@
 .prose details[open] > summary {
   margin-bottom: 0.5rem;
 }
+
+/* ------------------------------------------------------------------------
+   Per-post theme "heritage" (front matter `theme: heritage`): South Indian
+   heritage look for traditional-wedding posts. Ivory, antique gold, temple
+   green and a little maroon. Scoped to .post-theme-heritage, so no other
+   page changes. Colors chosen for WCAG AA contrast on ivory/white.
+   ------------------------------------------------------------------------ */
+.post-theme-heritage {
+  --heritage-ivory: #fbf6ea;
+  --heritage-gold: #a68a64;
+  --heritage-gold-deep: #7d6440;
+  --heritage-green: #24493d;
+  --heritage-maroon: #7a1f2b;
+}
+.post-theme-heritage > header > span {
+  background: var(--heritage-ivory);
+  color: var(--heritage-green);
+  border: 1px solid rgba(166, 138, 100, 0.45);
+}
+.post-theme-heritage .prose a {
+  color: var(--heritage-maroon);
+  text-decoration: underline;
+  text-decoration-color: rgba(166, 138, 100, 0.6);
+  text-underline-offset: 3px;
+}
+.post-theme-heritage .prose a:hover { text-decoration-color: currentColor; }
+.post-theme-heritage .prose a:focus-visible,
+.post-theme-heritage .prose summary:focus-visible {
+  outline: 2px solid var(--heritage-maroon);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+.post-theme-heritage .prose h2 {
+  color: var(--heritage-green);
+  scroll-margin-top: 110px;
+}
+.post-theme-heritage .prose h2::after {
+  content: "";
+  display: block;
+  width: 72px;
+  height: 6px;
+  margin-top: 0.6rem;
+  /* three gold dots and a rule, a nod to the dots of a kolam grid */
+  background:
+    radial-gradient(circle, var(--heritage-gold) 2.5px, transparent 3px) 0 0 / 12px 6px repeat-x;
+  -webkit-mask: linear-gradient(90deg, #000 36px, transparent 36px);
+          mask: linear-gradient(90deg, #000 36px, transparent 36px);
+  box-shadow: none;
+}
+.post-theme-heritage .prose h3 { color: var(--heritage-green); scroll-margin-top: 110px; }
+.post-theme-heritage .prose li::marker { color: var(--heritage-gold-deep); }
+.post-theme-heritage .prose strong { color: #1f2a26; }
+
+/* Quick answer */
+.post-theme-heritage .prose .quick-answer {
+  position: relative;
+  margin: 0 0 2.5rem;
+  padding: 1.75rem 1.75rem 1.25rem;
+  background:
+    radial-gradient(circle, rgba(166, 138, 100, 0.22) 1.2px, transparent 1.6px) 0 0 / 18px 18px,
+    var(--heritage-ivory);
+  border: 1px solid rgba(166, 138, 100, 0.5);
+  border-left: 5px solid var(--heritage-green);
+  border-radius: 0.75rem;
+}
+.post-theme-heritage .prose .quick-answer > p:first-child {
+  margin: 0 0 0.5rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--heritage-maroon);
+  font-weight: 700;
+}
+.post-theme-heritage .prose .quick-answer > p:last-child { margin-bottom: 0.5rem; color: #2f2f2f; }
+
+/* Table of contents */
+.post-theme-heritage .prose nav[aria-label="Table of contents"] {
+  margin: 2.5rem 0;
+  padding: 1.5rem 1.75rem;
+  background: #fff;
+  border: 1px solid rgba(166, 138, 100, 0.45);
+  border-top: 4px solid var(--heritage-gold);
+  border-radius: 0.75rem;
+}
+.post-theme-heritage .prose nav[aria-label="Table of contents"] > p { margin: 0 0 0.5rem; color: var(--heritage-green); }
+.post-theme-heritage .prose nav[aria-label="Table of contents"] a { text-decoration: none; }
+.post-theme-heritage .prose nav[aria-label="Table of contents"] a:hover { text-decoration: underline; }
+
+/* Figures */
+.post-theme-heritage .prose figure { margin: 2.5rem 0; }
+.post-theme-heritage .prose figure img {
+  border-radius: 0.75rem;
+  border: 1px solid rgba(166, 138, 100, 0.35);
+  padding: 6px;
+  background: var(--heritage-ivory);
+  box-shadow: none;
+  margin: 0 !important;
+}
+.post-theme-heritage .prose figcaption {
+  margin-top: 0.75rem;
+  font-size: 0.8rem;
+  line-height: 1.55;
+  color: #555;
+}
+
+/* Glossary-style lists: the bold term in temple green */
+.post-theme-heritage .prose ul > li > strong:first-child { color: var(--heritage-green); }
+
+/* FAQ */
+.post-theme-heritage .prose details { border-bottom-color: rgba(166, 138, 100, 0.4); padding: 0.5rem 0; }
+.post-theme-heritage .prose details > summary::marker { color: var(--heritage-maroon); }
+
+/* Closing CTA */
+.post-theme-heritage .prose .heritage-cta {
+  margin-top: 3.5rem;
+  padding: 2.25rem 2rem;
+  text-align: center;
+  color: #f6efe0;
+  background:
+    radial-gradient(circle, rgba(214, 190, 140, 0.18) 1.2px, transparent 1.6px) 0 0 / 20px 20px,
+    var(--heritage-green);
+  border: 1px solid var(--heritage-gold);
+  border-radius: 1rem;
+}
+.post-theme-heritage .prose .heritage-cta h2 { color: #fff; margin-top: 0; }
+.post-theme-heritage .prose .heritage-cta h2::after { margin: 0.75rem auto 0; }
+.post-theme-heritage .prose .heritage-cta p { color: #f1e9d8; }
+.post-theme-heritage .prose .heritage-cta a { color: #fff; text-decoration-color: rgba(214, 190, 140, 0.8); }
+.post-theme-heritage .prose .heritage-cta a.heritage-button {
+  display: inline-block;
+  margin: 0.5rem 0 0.75rem;
+  padding: 0.85rem 1.75rem;
+  background: #e9d6a8;
+  color: #1f2a26;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 999px;
+}
+.post-theme-heritage .prose .heritage-cta a.heritage-button:hover { background: #f3e5c2; }
+.post-theme-heritage .prose .heritage-cta a:focus-visible { outline-color: #f3e5c2; }
+.post-theme-heritage .prose .photo-credits { color: #555; }
+@media (max-width: 640px) {
+  .post-theme-heritage .prose .quick-answer,
+  .post-theme-heritage .prose nav[aria-label="Table of contents"] { padding: 1.25rem 1rem 1rem; }
+  .post-theme-heritage .prose .heritage-cta { padding: 1.75rem 1.25rem; }
+}
+/* Gold text inside the themed article (hero credit, back link) at AA contrast */
+.post-theme-heritage > figure figcaption a { color: var(--heritage-maroon) !important; }
+.post-theme-heritage .text-primary { color: var(--heritage-gold-deep); }

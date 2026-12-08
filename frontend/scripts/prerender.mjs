@@ -124,6 +124,20 @@ async function render(browser, route) {
     if (/Article Not Found|Page Not Found/i.test(probe.h1)) throw new Error("rendered the not-found branch");
     if (!probe.canonical) throw new Error("no canonical tag — page SEO tags were not applied");
 
+    // index.html carries the homepage's FAQPage and BreadcrumbList JSON-LD.
+    // On a post they describe the wrong page and clash with the post's own
+    // FAQ and breadcrumb schema, so drop them (Helmet's tags carry data-rh).
+    if (isPost(route)) {
+      await page.evaluate(() => {
+        for (const s of document.querySelectorAll('head script[type="application/ld+json"]:not([data-rh])')) {
+          try {
+            const t = JSON.parse(s.textContent ?? "")["@type"];
+            if (t === "FAQPage" || t === "BreadcrumbList") s.remove();
+          } catch { /* leave anything unparseable alone */ }
+        }
+      });
+    }
+
     const html = await page.content();
     const out = path.join(DIST, `${route === "/" ? "/index" : route}.html`);
     await fs.mkdir(path.dirname(out), { recursive: true });

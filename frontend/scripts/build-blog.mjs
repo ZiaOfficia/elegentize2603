@@ -197,6 +197,10 @@ function readPosts() {
       ...(str(fm.imageCaption) ? { imageCaption: str(fm.imageCaption) } : {}),
       ...(ogImage ? { ogImage } : {}),
     };
+    // Optional per-post look: adds class "post-theme-<theme>" (styles in src/index.css).
+    const theme = str(fm.theme);
+    if (theme && !SLUG_RE.test(theme)) fail(file, `theme "${theme}" may only contain a-z, 0-9 and single hyphens`);
+    if (theme) extras.theme = theme;
     for (const m of html.matchAll(/<img[^>]+src=["']([^"']+)["']/gi)) checkLocalImage(file, m[1], "body image");
     if (/src=["']data:image\//i.test(html))
       fail(file, "has an image pasted inside the text (data:image). Save it as a file in public/blog-images/ and link it instead.");
